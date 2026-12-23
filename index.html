@@ -9,7 +9,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
     }
 
     body {
@@ -27,17 +26,16 @@
       position: relative;
       flex: 1;
       padding: 20px;
-      display: flex;
-      gap: 24px;
-      align-items: flex-start;
+      overflow: hidden;
     }
 
     /* Desktop Icons */
     .icons {
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      width: 84px;
+      gap: 20px;
+      width: 92px;
+      position: relative;
       z-index: 1;
     }
 
@@ -48,11 +46,12 @@
       text-align: center;
       color: #ffffff;
       font-size: 12px;
-      text-decoration: none;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
       padding: 6px 4px;
       border-radius: 4px;
       border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
     }
 
     .icon:hover {
@@ -73,27 +72,34 @@
     }
 
     .icon-pc { background: linear-gradient(#4facfe, #00f2fe); }
+    .icon-browser { background: linear-gradient(#42a5f5, #1e88e5); }
     .icon-folder { background: linear-gradient(#ffd54f, #ffb300); }
     .icon-term { background: #1e1e1e; color: #4ec9b0; border: 1px solid #555; }
-    .icon-code { background: linear-gradient(#667eea, #764ba2); }
 
     /* Windows-style App Window */
     .window {
       position: absolute;
-      top: 60px;
-      left: 160px;
-      width: min(560px, 72vw);
+      top: 48px;
+      left: 140px;
+      width: min(620px, 78vw);
+      max-height: 76vh;
       background: #f3f3f3;
       border: 1px solid rgba(0, 0, 0, 0.25);
       border-radius: 8px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: none;
+      flex-direction: column;
       overflow: hidden;
       z-index: 2;
     }
 
+    .window.open {
+      display: flex;
+    }
+
     .title-bar {
       background: #e5eef7;
-      height: 34px;
+      height: 36px;
       padding: 0 0 0 12px;
       display: flex;
       justify-content: space-between;
@@ -101,6 +107,7 @@
       font-size: 13px;
       font-weight: 600;
       border-bottom: 1px solid #cfd8e3;
+      user-select: none;
     }
 
     .title-left {
@@ -114,16 +121,15 @@
       height: 100%;
     }
 
-    .window-controls span {
+    .window-controls button {
       width: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: default;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
     }
 
-    .window-controls span:hover {
+    .window-controls button:hover {
       background: rgba(0, 0, 0, 0.08);
     }
 
@@ -133,21 +139,12 @@
     }
 
     .window-content {
-      padding: 18px;
+      padding: 16px;
       background: #ffffff;
       line-height: 1.5;
       font-size: 14px;
-    }
-
-    .window-content h1 {
-      font-size: 20px;
-      margin-bottom: 6px;
-      color: #005a9e;
-    }
-
-    .window-content p {
-      color: #444;
-      margin-bottom: 14px;
+      overflow-y: auto;
+      flex: 1;
     }
 
     .terminal-preview {
@@ -157,22 +154,123 @@
       padding: 12px;
       border-radius: 4px;
       font-size: 13px;
+      margin-top: 12px;
     }
 
-    .terminal-preview .ok {
-      color: #3fb950;
+    .ok { color: #3fb950; }
+
+    /* Search / Browser Bar */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    /* CSS-Only Start Menu Toggle */
-    #start-toggle {
-      display: none;
+    .search-bar input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #b8c4d0;
+      border-radius: 4px;
+      font-size: 14px;
     }
 
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      background: #005a9e;
+      color: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #004578;
+    }
+
+    .btn-secondary {
+      background: #e5eef7;
+      color: #111;
+      border: 1px solid #b8c4d0;
+    }
+
+    .btn-secondary:hover {
+      background: #d5e4f3;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #555;
+      background: #f4f7fa;
+      border-left: 3px solid #005a9e;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    /* File Explorer */
+    .file-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .file-list {
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      min-height: 110px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    .file-item {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eaeef2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .file-item:hover {
+      background: #e8f2fc;
+    }
+
+    .file-item:last-child {
+      border-bottom: none;
+    }
+
+    .reader-box {
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      padding: 12px;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      min-height: 120px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .reader-box img {
+      max-width: 100%;
+      border-radius: 4px;
+    }
+
+    /* Start Menu */
     .start-menu {
       position: absolute;
       bottom: 48px;
       left: 8px;
-      width: 300px;
+      width: 280px;
       background: rgba(243, 243, 243, 0.96);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(0, 0, 0, 0.2);
@@ -181,10 +279,10 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
-      z-index: 10;
+      z-index: 20;
     }
 
-    #start-toggle:checked ~ .start-menu {
+    .start-menu.open {
       display: flex;
     }
 
@@ -204,18 +302,22 @@
       gap: 4px;
     }
 
-    .start-list a {
+    .start-list button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 4px;
       color: #111;
-      text-decoration: none;
       font-size: 13px;
+      cursor: pointer;
     }
 
-    .start-list a:hover {
+    .start-list button:hover {
       background: rgba(0, 90, 158, 0.12);
     }
 
@@ -240,7 +342,7 @@
       padding: 0 12px 0 8px;
       color: #ffffff;
       font-size: 13px;
-      z-index: 20;
+      z-index: 30;
     }
 
     .taskbar-left {
@@ -258,13 +360,14 @@
       cursor: pointer;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
     }
 
     .start-btn:hover {
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* 4-square Windows-style logo */
     .win-logo {
       display: grid;
       grid-template-columns: repeat(2, 7px);
@@ -280,10 +383,15 @@
 
     .taskbar-app {
       padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
       border-bottom: 2px solid #4fc3f7;
       border-radius: 4px 4px 0 0;
       font-size: 12px;
+      color: #ffffff;
+      cursor: pointer;
+      border-top: none;
+      border-left: none;
+      border-right: none;
     }
 
     .taskbar-right {
@@ -293,21 +401,6 @@
       font-size: 12px;
       color: #e0e0e0;
     }
-
-    @media (max-width: 640px) {
-      .window {
-        position: static;
-        width: 100%;
-      }
-      .desktop {
-        flex-direction: column;
-      }
-      .icons {
-        flex-direction: row;
-        width: 100%;
-        flex-wrap: wrap;
-      }
-    }
   </style>
 </head>
 <body>
@@ -315,57 +408,93 @@
   <main class="desktop">
     <!-- Desktop Icons -->
     <div class="icons">
-      <a href="#window" class="icon">
+      <div class="icon" onclick="openWindow('win-home')">
         <div class="icon-box icon-pc">🖥</div>
         <span>This PC</span>
-      </a>
-      <a href="boot.s" class="icon">
+      </div>
+      <div class="icon" onclick="openWindow('win-browser')">
+        <div class="icon-box icon-browser">🌐</div>
+        <span>Gabe Search</span>
+      </div>
+      <div class="icon" onclick="openWindow('win-files')">
         <div class="icon-box icon-folder">📁</div>
-        <span>boot.s</span>
-      </a>
-      <a href="kernel.c" class="icon">
-        <div class="icon-box icon-code">⚙</div>
-        <span>kernel.c</span>
-      </a>
-      <a href="#window" class="icon">
-        <div class="icon-box icon-term">&gt;_</div>
-        <span>Gabe Term</span>
-      </a>
+        <span>My Files</span>
+      </div>
     </div>
 
-    <!-- Main Window -->
-    <section class="window" id="window" aria-label="Welcome to Gabe OS">
+    <!-- Window 1: System Overview -->
+    <section class="window open" id="win-home">
       <div class="title-bar">
-        <div class="title-left">
-          <span>🖥</span>
-          <span>Gabe OS — System Overview</span>
-        </div>
+        <div class="title-left"><span>🖥</span><span>Gabe OS — System Overview</span></div>
         <div class="window-controls">
-          <span>&#8211;</span>
-          <span>&#9633;</span>
-          <span class="close">&times;</span>
+          <button class="close" onclick="closeWindow('win-home')">&times;</button>
         </div>
       </div>
       <div class="window-content">
-        <h1>Welcome to Gabe OS</h1>
-        <p>A lightweight, Windows-inspired desktop interface running purely on HTML and CSS for GitHub Pages.</p>
+        <h2 style="color:#005a9e; margin-bottom:6px;">Welcome to Gabe OS</h2>
+        <p>Click <strong>Gabe Search</strong> to look up files on Google, or open <strong>My Files</strong> to install and read files right inside the OS.</p>
         <div class="terminal-preview">
-          <div><span class="ok">[ OK ]</span> Multiboot header loaded</div>
-          <div><span class="ok">[ OK ]</span> Display mode: Desktop UI</div>
-          <div><span class="ok">[ OK ]</span> Click the <strong>Start</strong> button below to open the menu.</div>
+          <div><span class="ok">[ OK ]</span> Gabe OS Desktop loaded</div>
+          <div><span class="ok">[ OK ]</span> Virtual File Reader ready</div>
+          <div><span class="ok">[ OK ]</span> Search launcher ready</div>
         </div>
       </div>
     </section>
 
-    <!-- Pure CSS Start Menu -->
-    <input type="checkbox" id="start-toggle">
-    <nav class="start-menu" aria-label="Start Menu">
+    <!-- Window 2: Gabe Search (Google + Local Files) -->
+    <section class="window" id="win-browser" style="top: 72px; left: 170px;">
+      <div class="title-bar">
+        <div class="title-left"><span>🌐</span><span>Gabe Search</span></div>
+        <div class="window-controls">
+          <button class="close" onclick="closeWindow('win-browser')">&times;</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="note">
+          Because Google blocks websites from putting live Google Search inside an embedded window, clicking <strong>Search Google</strong> opens your query in a new tab—and you can also search your installed Gabe OS files right below.
+        </div>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search installed files or Google...">
+          <button class="btn" onclick="searchGoogle()">Search Google</button>
+          <button class="btn btn-secondary" onclick="searchLocal()">Search OS Files</button>
+        </div>
+        <div id="search-results" class="file-list">
+          <div class="file-item" style="color:#666; cursor:default;">Enter a search term above.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Window 3: File Explorer & Reader -->
+    <section class="window" id="win-files" style="top: 90px; left: 200px;">
+      <div class="title-bar">
+        <div class="title-left"><span>📁</span><span>My Files — Install &amp; Read</span></div>
+        <div class="window-controls">
+          <button class="close" onclick="closeWindow('win-files')">&times;</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="file-toolbar">
+          <label class="btn" style="display:inline-block;">
+            + Install File
+            <input type="file" id="file-picker" multiple style="display:none;" onchange="installFiles(event)">
+          </label>
+          <span style="font-size:12px; color:#555;">Supports text, code (.txt, .html, .c, .js, .md), and images</span>
+        </div>
+
+        <div class="file-list" id="file-list"></div>
+
+        <div style="font-size:12px; font-weight:600; margin-bottom:4px; color:#333;" id="reader-title">File Reader</div>
+        <div class="reader-box" id="reader-box">Select a file above to read it inside Gabe OS.</div>
+      </div>
+    </section>
+
+    <!-- Start Menu -->
+    <nav class="start-menu" id="start-menu">
       <div class="start-header">Gabe OS</div>
       <ul class="start-list">
-        <li><a href="#window">🖥 System Overview</a></li>
-        <li><a href="boot.s">📄 View boot.s</a></li>
-        <li><a href="kernel.c">⚙️ View kernel.c</a></li>
-        <li><a href="linker.ld">🔗 View linker.ld</a></li>
+        <li><button onclick="openWindow('win-home'); toggleStart(false);">🖥 System Overview</button></li>
+        <li><button onclick="openWindow('win-browser'); toggleStart(false);">🌐 Gabe Search</button></li>
+        <li><button onclick="openWindow('win-files'); toggleStart(false);">📁 My Files (Install &amp; Read)</button></li>
       </ul>
       <div class="start-footer">
         <span>User: Guest</span>
@@ -377,18 +506,138 @@
   <!-- Taskbar -->
   <footer class="taskbar">
     <div class="taskbar-left">
-      <label for="start-toggle" class="start-btn" title="Open Start Menu">
+      <button class="start-btn" onclick="toggleStart()">
         <span class="win-logo"><i></i><i></i><i></i><i></i></span>
         <span>Start</span>
-      </label>
-      <div class="taskbar-app">Gabe OS — System Overview</div>
+      </button>
+      <button class="taskbar-app" onclick="openWindow('win-browser')">Gabe Search</button>
+      <button class="taskbar-app" onclick="openWindow('win-files')">My Files</button>
     </div>
     <div class="taskbar-right">
       <span>🔊</span>
       <span>🌐</span>
-      <span>Gabe OS v1.0</span>
+      <span>Gabe OS v1.1</span>
     </div>
   </footer>
 
+  <script>
+    // Starter files inside Gabe OS
+    const installedFiles = [
+      {
+        name: "welcome.txt",
+        type: "text",
+        content: "Welcome to Gabe OS!\nUse '+ Install File' to add your own files from your computer and click any file to read it right here."
+      },
+      {
+        name: "notes.txt",
+        type: "text",
+        content: "You can search for these files inside the Gabe Search window or launch a Google search."
+      }
+    ];
+
+    let zTop = 5;
+
+    function openWindow(id) {
+      const win = document.getElementById(id);
+      win.classList.add("open");
+      win.style.zIndex = ++zTop;
+      if (id === "win-files") renderFileList();
+    }
+
+    function closeWindow(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function toggleStart(force) {
+      const menu = document.getElementById("start-menu");
+      if (typeof force === "boolean") {
+        menu.classList.toggle("open", force);
+      } else {
+        menu.classList.toggle("open");
+      }
+    }
+
+    function renderFileList() {
+      const list = document.getElementById("file-list");
+      list.innerHTML = "";
+      if (installedFiles.length === 0) {
+        list.innerHTML = '<div class="file-item" style="color:#666;">No files installed yet.</div>';
+        return;
+      }
+      installedFiles.forEach((file, index) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `<span>📄 ${file.name}</span><span style="color:#005a9e; font-size:12px;">Open</span>`;
+        row.onclick = () => readFile(index);
+        list.appendChild(row);
+      });
+    }
+
+    function readFile(index) {
+      const file = installedFiles[index];
+      const title = document.getElementById("reader-title");
+      const box = document.getElementById("reader-box");
+      title.textContent = "Reading: " + file.name;
+      if (file.type === "image") {
+        box.innerHTML = `<img src="${file.content}" alt="${file.name}">`;
+      } else {
+        box.textContent = file.content;
+      }
+    }
+
+    function installFiles(event) {
+      const files = Array.from(event.target.files);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        if (file.type.startsWith("image/")) {
+          reader.onload = (e) => {
+            installedFiles.push({ name: file.name, type: "image", content: e.target.result });
+            renderFileList();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          reader.onload = (e) => {
+            installedFiles.push({ name: file.name, type: "text", content: e.target.result });
+            renderFileList();
+          };
+          reader.readAsText(file);
+        }
+      });
+      event.target.value = "";
+    }
+
+    function searchGoogle() {
+      const query = document.getElementById("search-input").value.trim();
+      if (!query) return;
+      const url = "https://www.google.com/search?q=" + encodeURIComponent(query);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function searchLocal() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const results = document.getElementById("search-results");
+      results.innerHTML = "";
+      const matches = installedFiles
+        .map((f, i) => ({ ...f, index: i }))
+        .filter((f) => f.name.toLowerCase().includes(query) || (f.type === "text" && f.content.toLowerCase().includes(query)));
+
+      if (matches.length === 0) {
+        results.innerHTML = '<div class="file-item" style="color:#666; cursor:default;">No matching installed files found.</div>';
+        return;
+      }
+      matches.forEach((file) => {
+        const row = document.createElement("div");
+        row.className = "file-item";
+        row.innerHTML = `<span>📄 ${file.name}</span><span style="color:#005a9e; font-size:12px;">Open in My Files</span>`;
+        row.onclick = () => {
+          openWindow("win-files");
+          readFile(file.index);
+        };
+        results.appendChild(row);
+      });
+    }
+
+    renderFileList();
+  </script>
 </body>
 </html>
