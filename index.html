@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabe OS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: radial-gradient(circle at 20% 20%, #162235 0%, #0d1117 65%);
+    }
+
+    /* Desktop area */
+    .desktop {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Simulated OS Window */
+    .window {
+      background-color: #000000;
+      border: 2px solid #56d4dd;
+      box-shadow: 0 0 24px rgba(86, 212, 221, 0.2), 6px 6px 0 rgba(0, 0, 0, 0.7);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .title-bar {
+      background-color: #56d4dd;
+      color: #000000;
+      font-weight: bold;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .window-controls span {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 0 6px;
+      background: #0d1117;
+      color: #56d4dd;
+      border-radius: 2px;
+      font-size: 0.8rem;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      line-height: 1.6;
+      color: #56d4dd;
+      font-size: 0.95rem;
+    }
+
+    .terminal-body .dim {
+      color: #8b949e;
+    }
+
+    .terminal-body .ok {
+      color: #3fb950;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1em;
+      background-color: #56d4dd;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Desktop Grid / Info Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      color: #56d4dd;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 6px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .card a {
+      color: #79c0ff;
+      text-decoration: none;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Bottom Taskbar */
+    .taskbar {
+      background-color: #161b22;
+      border-top: 2px solid #56d4dd;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .start-btn {
+      background-color: #56d4dd;
+      color: #000000;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+
+    .status {
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="desktop">
+    <!-- Terminal Window -->
+    <section class="window" aria-label="Gabe OS Terminal">
+      <div class="title-bar">
+        <span>GABE OS — VGA Text Console (80x25)</span>
+        <div class="window-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>×</span>
+        </div>
+      </div>
+      <div class="terminal-body">
+        <p>========================================</p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Welcome to Gabe OS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+        <p>========================================</p>
+        <br>
+        <p><span class="ok">[ OK ]</span> Booting via Multiboot header...</p>
+        <p><span class="ok">[ OK ]</span> VGA buffer initialized at 0xB8000.</p>
+        <p><span class="ok">[ OK ]</span> Kernel initialized.</p>
+        <br>
+        <p class="dim">Type a command (visual demo — pure HTML &amp; CSS)</p>
+        <p>gabe@gabe-os:~$ <span class="cursor"></span></p>
+      </div>
+    </section>
+
+    <!-- System Info & Links -->
+    <section class="grid">
+      <div class="card">
+        <h2>System Specs</h2>
+        <ul>
+          <li><strong>OS Name:</strong> Gabe OS</li>
+          <li><strong>Architecture:</strong> x86 (32-bit)</li>
+          <li><strong>Display:</strong> 80×25 VGA Text Mode</li>
+          <li><strong>Status:</strong> Bootable Kernel</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Source Files</h2>
+        <ul>
+          <li><a href="boot.s">boot.s</a> — Multiboot stub</li>
+          <li><a href="kernel.c">kernel.c</a> — C kernel &amp; VGA driver</li>
+          <li><a href="linker.ld">linker.ld</a> — Linker script</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="taskbar">
+    <div class="start-btn">GABE OS</div>
+    <div class="status">Ready | Hosted on GitHub Pages</div>
+  </footer>
+
+</body>
+</html>
